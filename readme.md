@@ -19,17 +19,52 @@ All scripts are designed for **Blender 4.0+** and can be installed as individual
 
 ## 🧩 Included Scripts
 
-| Script Name | Description |
-|--------------|-------------|
-| **Batch_Apply_Modifiers.py** | Allows you to apply the modifiers of any selected objects in one press |
-| **batch_material_assigner.py** | Assigns selected materials to multiple objects at once. |
-| **Batch_Pattern_Renamer.py** | Quickly renames multiple objects using regex patterns. |
-| **objectmesh_renamer.py** | Renames both Object and Mesh data with a prefix/append system. |
-| **remove_duplicate_materials.py** | Finds materials ending in .001, .002, etc., replaces them with their original base material if available, and removes the duplicates. |
-| **smart_delete.py** | Deletes selected objects *and* their mesh data safely. |
-| **multi_tagger.py** | Apply multiple lowercase tags to collection assets for Asset Browser organization. |
-| *(More coming soon)* | Prefab utilities, curve-based automation, and geo-node helpers. |
+### 1. Object & Mesh Management
 
+| Script | Description |
+|---|---|
+| `Batch_Apply_Modifiers.py` | Applies modifiers across multiple selected mesh objects in a single operation. |
+| `Batch_Object_Mesh_String_Replacer.py` | Batch-replaces strings in object names and associated mesh datablock names. |
+| `Batch_Pattern_Renamer.py` | Renames multiple objects using pattern-based naming operations. |
+| `Batch_Object_Mesh_Prefixer.py` | Adds a customizable prefix to selected objects and their associated mesh datablocks, avoiding duplicate prefixes. |
+| `ObjectMesh_Renamer.py` | Renames objects and mesh datablocks using customizable prefixes, predefined category presets, custom appended text, and automatic numbering. |
+| `smart_delete.py` | Deletes selected objects along with their associated mesh data. |
+
+### 2. Collection & Asset Management
+
+| Script | Description |
+|---|---|
+| `Batch_Collection_Renamer.py` | Performs batch renaming operations on selected collections. |
+| `multi_tagger.py` | Applies multiple tags to collection assets for Asset Browser organization. |
+
+### 3. Material Management
+
+| Script | Description |
+|---|---|
+| `Batch_Material_Assigner.py` | Maintains a customizable list of materials and assigns all listed materials to selected mesh objects, replacing their existing material slots. |
+| `Smart_Material_Cleaner.py` | Replaces duplicate materials with their original counterparts and removes unused material slots. |
+
+### 4. Vertex Group Management
+
+| Script | Description |
+|---|---|
+| `Batch_Vertex_Group_Creator.py` | Creates vertex groups, assigns selected vertices, and removes empty vertex groups across selected mesh objects. |
+
+### 5. Specialized Utilities
+
+| Script | Description |
+|---|---|
+| `ClusterBuilding_Renamer.py` | Specialized renaming utility for cluster-building workflows. |
 
 ---
 
+These scripts are developed to support personal 3D production workflows, particularly:
+
+- Modular architectural modeling.
+- Procedural building and prefab generation.
+- Asset Browser organization.
+- Scene and object management.
+- Material and mesh organization.
+- Batch processing and workflow automation.
+
+The collection is continuously maintained and expanded as new workflow requirements emerge.

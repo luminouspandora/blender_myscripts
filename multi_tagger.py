@@ -1,10 +1,10 @@
 bl_info = {
     "name": "Collection Asset Multi Tagger",
     "author": "Millenne Noel",
-    "version": (1, 0),
+    "version": (1, 1),
     "blender": (4, 0, 0),
     "location": "View3D > Sidebar > CustomTools",
-    "description": "Apply multiple tags to the active collection asset",
+    "description": "Apply tags and metadata to the active collection asset",
     "category": "Object",
 }
 
@@ -16,9 +16,9 @@ import bpy
 # =========================================
 
 class COLLECTION_OT_ApplyAssetTags(bpy.types.Operator):
-    """Apply comma-separated tags to active collection asset"""
+    """Apply tags and metadata to the active collection asset"""
     bl_idname = "collection.apply_asset_tags"
-    bl_label = "Apply Collection Asset Tags"
+    bl_label = "Apply Asset Metadata + Tags"
     bl_options = {'REGISTER', 'UNDO'}
 
     def execute(self, context):
@@ -29,36 +29,77 @@ class COLLECTION_OT_ApplyAssetTags(bpy.types.Operator):
             self.report({'WARNING'}, "No active collection")
             return {'CANCELLED'}
 
-        raw_tags = context.scene.asset_tags_input
-
-        if not raw_tags.strip():
-            self.report({'WARNING'}, "No tags entered")
-            return {'CANCELLED'}
-
+        # -----------------------------------------
         # Mark collection as asset if not already
+        # -----------------------------------------
+
         if not collection.asset_data:
             collection.asset_mark()
 
-        # Convert:
-        # "window, french, shop"
-        # -> ["window", "french", "shop"]
-        tags = [
-            tag.strip().lower()
-            for tag in raw_tags.split(",")
-            if tag.strip()
-        ]
+        asset = collection.asset_data
 
-        existing_tags = [t.name for t in collection.asset_data.tags]
+        # -----------------------------------------
+        # Metadata
+        # -----------------------------------------
 
-        for tag_name in tags:
+        author = context.scene.asset_author.strip()
+        copyright_text = context.scene.asset_copyright.strip()
+        license_text = context.scene.asset_license.strip()
 
-            # Prevent duplicate tags
-            if tag_name not in existing_tags:
-                collection.asset_data.tags.new(tag_name)
+        # Only overwrite if something was entered.
+        if author:
+            asset.author = author
+
+        if copyright_text:
+            asset.copyright = copyright_text
+
+        if license_text:
+            asset.license = license_text
+
+        # -----------------------------------------
+        # Tags
+        # -----------------------------------------
+
+        raw_tags = context.scene.asset_tags_input
+
+        tags_added = 0
+
+        if raw_tags.strip():
+
+            # Convert:
+            # "window, french, 3seg"
+            #
+            # into:
+            # ["window", "french", "3seg"]
+
+            tags = [
+                tag.strip().lower()
+                for tag in raw_tags.split(",")
+                if tag.strip()
+            ]
+
+            existing_tags = [
+                tag.name.lower()
+                for tag in asset.tags
+            ]
+
+            for tag_name in tags:
+
+                # Prevent duplicate tags
+                if tag_name not in existing_tags:
+
+                    asset.tags.new(tag_name)
+                    existing_tags.append(tag_name)
+                    tags_added += 1
+
+        # -----------------------------------------
+        # Report
+        # -----------------------------------------
 
         self.report(
             {'INFO'},
-            f"Applied {len(tags)} tags to '{collection.name}'"
+            f"Updated '{collection.name}' | "
+            f"{tags_added} new tag(s)"
         )
 
         return {'FINISHED'}
@@ -81,6 +122,10 @@ class COLLECTION_PT_AssetMultiTagger(bpy.types.Panel):
         scene = context.scene
         collection = context.collection
 
+        # -----------------------------------------
+        # Active Collection
+        # -----------------------------------------
+
         if collection:
             layout.label(text=f"Active: {collection.name}")
         else:
@@ -88,9 +133,47 @@ class COLLECTION_PT_AssetMultiTagger(bpy.types.Panel):
 
         layout.separator()
 
+        # -----------------------------------------
+        # Asset Metadata
+        # -----------------------------------------
+
+        layout.label(text="Asset Metadata:")
+
+        layout.prop(
+            scene,
+            "asset_author",
+            text="Author"
+        )
+
+        layout.prop(
+            scene,
+            "asset_copyright",
+            text="Copyright"
+        )
+
+        layout.prop(
+            scene,
+            "asset_license",
+            text="License"
+        )
+
+        layout.separator()
+
+        # -----------------------------------------
+        # Tags
+        # -----------------------------------------
+
         layout.label(text="Comma Separated Tags:")
 
-        layout.prop(scene, "asset_tags_input", text="")
+        layout.prop(
+            scene,
+            "asset_tags_input",
+            text=""
+        )
+
+        # -----------------------------------------
+        # Apply
+        # -----------------------------------------
 
         layout.operator(
             "collection.apply_asset_tags",
@@ -113,9 +196,29 @@ def register():
     for cls in classes:
         bpy.utils.register_class(cls)
 
+    # Tags
     bpy.types.Scene.asset_tags_input = bpy.props.StringProperty(
         name="Tags",
         description="Example: window, french, 3seg",
+        default=""
+    )
+
+    # Asset Metadata
+    bpy.types.Scene.asset_author = bpy.props.StringProperty(
+        name="Author",
+        description="Asset author",
+        default=""
+    )
+
+    bpy.types.Scene.asset_copyright = bpy.props.StringProperty(
+        name="Copyright",
+        description="Asset copyright information",
+        default=""
+    )
+
+    bpy.types.Scene.asset_license = bpy.props.StringProperty(
+        name="License",
+        description="Asset license information",
         default=""
     )
 
@@ -126,6 +229,9 @@ def unregister():
         bpy.utils.unregister_class(cls)
 
     del bpy.types.Scene.asset_tags_input
+    del bpy.types.Scene.asset_author
+    del bpy.types.Scene.asset_copyright
+    del bpy.types.Scene.asset_license
 
 
 if __name__ == "__main__":

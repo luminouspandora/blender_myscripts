@@ -1,5 +1,5 @@
 bl_info = {
-    "name": "ObjectMesh_Renamer",
+    "name": "Batch_Object_Mesh_Prefixer",
     "author": "Millenne Noel",
     "version": (1, 0),
     "blender": (4, 0, 0),
@@ -15,6 +15,7 @@ import bpy
 def get_append_presets(self, context):
     return [
         ('NONE', "None", ""),
+        ('AXIS', "AXIS", ""),
         ('BALCONIES', "Balconies", ""),
         ('BASE', "Base", ""),
         ('DOORS', "Doors", ""),
@@ -31,18 +32,29 @@ def get_append_presets(self, context):
         ('CLADDINGS', "Claddings", ""),
         ('INFILLS', "Infills", ""),
         
-        ('BOUDNARIES', "Boundaries", ""),
+        ('ATTIC', "Attic", ""),
+        ('BOUNDARIES', "Boundaries", ""),
         ('COURTYARDS', "Courtyards", ""),
         ('FIXTURES', "Fixtures", ""),
+        ('FOUNTAINS', "Fountains", ""),
         ('GARDENS', "Gardens", ""),
         ('GATES', "Gates", ""),   
         ('GROUNDS', "Grounds", ""),     
         ('MONUMENTS', "Monuments", ""),    
         ('ORNAMENTS', "Ornaments", ""),
         ('PASSAGES', "Passages", ""),
+        ('PILLARS', "Pillars", ""),
+        ('PLAYGROUNDS', "Playgrounds", ""),
+        ('ROADS', "Roads", ""),
         ('SIGNAGES', "Signages", ""),
+        ('SURFACE', "Surface", ""),
         ('STRUCTURE', "Structure", ""),
         ('URBAN_EQUIPMENT', "Urban Equipment", ""),
+        ('VEGETATION', "Vegetation", ""),
+        
+        ('BLOCK', "Block", ""),
+        ('TREECARD', "TreeCard", ""),
+        ('TREEMESH', "TreeMesh", ""),
     ]
 
 
